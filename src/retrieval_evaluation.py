@@ -382,7 +382,6 @@ def create_relevance_labels(query: str, dense_results: list, hybrid_results: lis
 
     return labeled_cases
 
-
 def evaluate_all_queries(queries: list, candidate_k: int):
     """Generate relevance labels from the combined dense & hybrid retrieval candidate pools."""
 

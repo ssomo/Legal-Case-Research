@@ -13,7 +13,7 @@ from google import genai
 from langchain_chroma import Chroma
 
 from config import GEMINI_GENERATION_MODEL
-from .retrieval import retrieve_relevant_chunks, retrieve_full_opinion
+from .retrieval import build_bm25_index, hybrid_retrieval, retrieve_full_opinion
 
 load_dotenv()
 
@@ -96,12 +96,28 @@ class GeminiSummarizer:
     def summarize_case(self, query: str, vector_store: Chroma, k: int = 5) -> list:
         """Retrieve relevant cases, reconstruct their complete opinions, and generate summaries."""
 
-        # Retrieve the top-k relevant cases
+        # Build the BM25 keyword search index
+        bm25, bm25_documents = build_bm25_index(vector_store=vector_store, batch_size=250)
+
+        # Retrieve the top-k relevant cases using the hybrid retrieval model
+        relevant_cases = hybrid_retrieval(
+            query=query,
+            vector_store=vector_store,
+            bm25=bm25,
+            bm25_documents=bm25_documents,
+            k=k,
+            candidate_k=100,
+            rrf_constant=60
+        )
+
+        """
+        # Retrieve the top-k relevant cases using the hybrid retrieval model
         relevant_cases = retrieve_relevant_chunks(
             query=query,
             vector_store=vector_store,
             k=k
         )
+        """
 
         summaries = []
 

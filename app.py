@@ -84,7 +84,7 @@ if st.button("Search Cases", type="primary"):
 
                     with st.expander(
                         f"{rank}. {case_name} "
-                        f"(Relevance: {score:.3f})",
+                        f"(Hybrid Retrieval Score: {score:.3f})",
                         expanded=(rank == 1),
                     ):
                         st.write(f"**Case ID:** {case['case_id']}")
