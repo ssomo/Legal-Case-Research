@@ -4,13 +4,20 @@ Pipeline for summarizing the case opinions using Gemini
 from __future__ import annotations
 
 import os
+import time
+import logging
+from typing import Optional
+
 from dotenv import load_dotenv
 from google import genai
 from langchain_chroma import Chroma
 
-from config import GEMINI_MODEL
+from config import GEMINI_GENERATION_MODEL
 from .retrieval import retrieve_relevant_chunks, retrieve_full_opinion
 
+load_dotenv()
+
+# Configure 
 class GeminiSummarizer:
     """Generate legal case summaries using Gemini."""
 
@@ -20,7 +27,7 @@ class GeminiSummarizer:
     except Exception as e:
          print(f"Please add your GOOGLE_API_KEY to your .env file. Error: {e}")
 
-    def __init__(self, api_key: str = GOOGLE_API_KEY, model: str = GEMINI_MODEL):
+    def __init__(self, api_key: str = GOOGLE_API_KEY, model: str = GEMINI_GENERATION_MODEL):
         self.api_key = api_key
         self.client = genai.Client(api_key=api_key)
         self.model = model
@@ -98,6 +105,7 @@ class GeminiSummarizer:
 
         summaries = []
 
+        # Summarize each retrieved case
         for document, score in relevant_cases:
             # Extract the case metadata
             case_id = document.metadata.get("case_id")
