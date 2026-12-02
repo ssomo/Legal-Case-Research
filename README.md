@@ -62,15 +62,20 @@ Follow these steps after cloning the repo.
 
 **Prerequisites:** 
 
-* Python 3.9.6 or newer
+* Python 3.11 installed
 
-* Ollama installed and running
+* Ollama installed and running locally.
 
-* Google Gemini, HuggingFace, and Ollama API keys
+* Google Gemini API key for generating case summaries.
+
+
+* Hugging Face account and access token, if required to access the dataset or other gated resources.
+
+* Ollama embedding model downloaded locally (e.g., nomic-embed-text).
 
 ```
 # Create a virtual enviroment
-python3 -m venv .venv
+python3.11 -m venv .venv
 
 # Mac/Linux OS: Activate the virtual enviroment
 source .venv/bin/activate
