@@ -2,7 +2,7 @@
 
 ## Overview
 
-This North Carolina Intellectual Property and Copyright Case Search Assistant is a semantic search application designed to help legal researchers find relevant North Carolina intellectual property and copyright cases based on a user's query.
+The North Carolina Intellectual Property and Copyright Case Search Assistant is a semantic search application designed to help legal researchers find relevant North Carolina intellectual property and copyright cases based on a user's query.
 
 The application uses text embeddings, keyword-based retrieval (BM25), and hybrid ranking (BM25 + Dense Vector Search + RRF) to retrieve and rank the top five relevant court cases based on a user's query and identify passages within court opinions that are relevant to the query. Source-grounded case summaries are generated using the Gemini 3.5 Flash-Lite model.
 
